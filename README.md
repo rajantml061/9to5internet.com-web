@@ -1,3 +1,3 @@
-# 9to5Internet.com — Cloudflare Workers Static Assets + Astro
+# 9to5Internet.com — Cloudflare Workers + Astro
 
-Self-contained 9to5Google-inspired tech news magazine built with Astro Content Collections and configured with `wrangler.jsonc` for Cloudflare Workers & Pages.
+Self-contained 9to5Google-inspired tech news magazine using typed data (`src/data/posts.ts`) and configured for Cloudflare Workers (`wrangler.jsonc`).
