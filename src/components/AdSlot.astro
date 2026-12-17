@@ -1,0 +1,15 @@
+---
+interface Props {
+  slotId?: string;
+  minHeight?: string;
+}
+
+const { slotId = 'default-ad', minHeight = '250px' } = Astro.props;
+---
+
+<div class="ad-container">
+  <div class="ad-label">Advertisement</div>
+  <div id={slotId} style={`min-height: ${minHeight}; display: flex; align-items: center; justify-content: center;`}>
+    <!-- Paste Google AdSense <ins> tag here -->
+  </div>
+</div>

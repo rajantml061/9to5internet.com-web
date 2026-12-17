@@ -1,0 +1,30 @@
+---
+import type { Post } from '../data/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const formattedDate = new Date(post.pubDate).toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
+---
+
+<article class="feed-item">
+  <a href={`/${post.slug}`}>
+    <img src={post.heroImage} alt={post.heroAlt || post.title} loading="lazy" />
+  </a>
+  <div>
+    <a href={`/category/${post.category.toLowerCase()}`} class="category-badge">{post.category}</a>
+    <h2 class="feed-title">
+      <a href={`/${post.slug}`}>{post.title}</a>
+    </h2>
+    <div class="feed-meta">
+      By <strong>{post.author}</strong> • {formattedDate}
+    </div>
+    <p style="color: var(--text-secondary); font-size: 0.95rem;">{post.description}</p>
+  </div>
+</article>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getSortedPosts } from '../data/posts';
+
+const posts = getSortedPosts();
+---
+
+<BaseLayout
+  title="Tech News, AI, Apps & Internet Culture"
+  description="Breaking news, reviews, and guides across AI, cloud apps, and the modern internet."
+>
+  <section class="feed-grid">
+    <div>
+      {posts.map((post) => (
+        <ArticleCard post={post} />
+      ))}
+    </div>
+
+    <aside style="padding-top: 1.5rem;">
+      <div style="position: sticky; top: 5rem;">
+        <AdSlot slotId="sidebar-sticky-ad" minHeight="280px" />
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

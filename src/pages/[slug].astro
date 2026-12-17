@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateBox from '../components/AffiliateBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getPostBySlug, getSortedPosts, type Post } from '../data/posts';
+
+export function getStaticPaths() {
+  return getSortedPosts().map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const pubDateObj = new Date(post.pubDate);
+const updatedDateObj = new Date(post.updatedDate || post.pubDate);
+
+const newsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: post.title,
+  image: [post.heroImage],
+  datePublished: pubDateObj.toISOString(),
+  dateModified: updatedDateObj.toISOString(),
+  author: [{ '@type': 'Person', name: post.author }],
+  publisher: {
+    '@type': 'Organization',
+    name: '9to5Internet',
+  },
+};
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  image={post.heroImage}
+  articleSchema={newsSchema}
+>
+  <article style="max-width: 780px; margin: 2rem auto;">
+    <a href={`/category/${post.category.toLowerCase()}`} class="category-badge">{post.category}</a>
+    <h1 style="font-size: 2.25rem; font-weight: 900; line-height: 1.2; margin: 0.5rem 0 1rem;">{post.title}</h1>
+    <div class="feed-meta" style="margin-bottom: 1.5rem;">
+      By <strong>{post.author}</strong> • Published {pubDateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+    </div>
+
+    <img src={post.heroImage} alt={post.heroAlt || post.title} style="width: 100%; border-radius: 10px; margin-bottom: 2rem;" />
+
+    {post.featuredDeal && (
+      <AffiliateBox
+        title={post.featuredDeal.title}
+        subtitle={post.featuredDeal.subtitle}
+        price={post.featuredDeal.price}
+        url={post.featuredDeal.url}
+        retailer={post.featuredDeal.retailer}
+      />
+    )}
+
+    <div class="article-body" style="font-size: 1.1rem; line-height: 1.75;">
+      {post.paragraphs.map((p, idx) => (
+        <>
+          <p>{p}</p>
+          {idx === 0 && <AdSlot slotId="mid-article-ad" minHeight="100px" />}
+        </>
+      ))}
+
+      <h2>Key Highlights</h2>
+      <ul>
+        {post.bullets.map((item) => {
+          const splitIdx = item.indexOf(':');
+          if (splitIdx > -1) {
+            const label = item.slice(0, splitIdx);
+            const rest = item.slice(splitIdx + 1);
+            return <li><strong>{label}:</strong>{rest}</li>;
+          }
+          return <li>{item}</li>;
+        })}
+      </ul>
+
+      <h2>9to5Internet's Take</h2>
+      <p>{post.take}</p>
+    </div>
+
+    <AdSlot slotId="post-bottom-ad" minHeight="120px" />
+  </article>
+</BaseLayout>

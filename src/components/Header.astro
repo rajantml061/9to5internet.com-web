@@ -1,0 +1,24 @@
+<header style="position: sticky; top: 0; z-index: 50; background: var(--bg-primary); border-bottom: 1px solid var(--border-color); padding: 0.9rem 0;">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+    <a href="/" style="font-size: 1.55rem; font-weight: 900; letter-spacing: -0.03em; text-decoration: none; color: var(--text-primary);">
+      9to5<span style="color: var(--accent);">Internet</span>
+    </a>
+
+    <nav style="display: flex; gap: 1.4rem; align-items: center; font-weight: 600; font-size: 0.95rem;">
+      <a href="/category/ai" style="color: var(--text-primary); text-decoration: none;">AI</a>
+      <a href="/category/apps" style="color: var(--text-primary); text-decoration: none;">Apps</a>
+      <a href="/category/web" style="color: var(--text-primary); text-decoration: none;">Web</a>
+      <a href="/category/deals" style="color: var(--text-primary); text-decoration: none;">Deals</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode" style="background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 0.35rem 0.65rem; border-radius: 6px; cursor: pointer;">
+        🌓
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+</script>

@@ -1,0 +1,101 @@
+/**
+ * Automated AI News Research & Post Appender for 9to5Internet (src/data/posts.ts)
+ * Usage:
+ *   OPENAI_API_KEY=sk-... node automation/ai-publisher.mjs "https://www.theverge.com/rss/index.xml" "AI"
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const FEED_URL = process.argv[2] || 'https://www.theverge.com/rss/index.xml';
+const CATEGORY = process.argv[3] || 'AI';
+
+if (!OPENAI_API_KEY) {
+  console.error('Missing required env var: OPENAI_API_KEY');
+  process.exit(1);
+}
+
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '')
+    .slice(0, 70);
+}
+
+async function fetchLatestFeedItem(url) {
+  const res = await fetch(url);
+  const xml = await res.text();
+  const itemMatch = xml.match(/<item>([\s\S]*?)<\/item>/) || xml.match(/<entry>([\s\S]*?)<\/entry>/);
+  if (!itemMatch) throw new Error('No feed items found');
+
+  const block = itemMatch[1];
+  const title = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '').trim();
+  const link = (block.match(/<link[^>]*href="([^"]+)"/)?.[1] || block.match(/<link>([\s\S]*?)<\/link>/)?.[1] || '').trim();
+  const summary = (block.match(/<description[^>]*>([\s\S]*?)<\/description>/)?.[1] || block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/)?.[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]*>?/gm, '').trim();
+
+  return { title, link, summary };
+}
+
+async function generateArticleData(source) {
+  const prompt = `You are a senior tech journalist writing for 9to5Internet.com in the crisp style of 9to5Google.
+Based on this news tip, write an original SEO news article.
+
+Source Headline: ${source.title}
+Source URL: ${source.link}
+Source Summary: ${source.summary}
+
+Return strictly valid JSON with keys:
+- "title": string
+- "description": string (max 155 chars)
+- "paragraphs": array of 2-3 concise paragraph strings
+- "bullets": array of 3 strings formatted as "Highlight Title: explanation"
+- "take": string for the concluding "9to5Internet's Take"`;
+
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'user', content: prompt }],
+    }),
+  });
+
+  const data = await res.json();
+  return JSON.parse(data.choices[0].message.content);
+}
+
+(async () => {
+  const item = await fetchLatestFeedItem(FEED_URL);
+  console.log(`Researching: ${item.title}`);
+  const article = await generateArticleData(item);
+  const slug = slugify(article.title);
+  const now = new Date().toISOString();
+
+  const newEntry = `  {
+    slug: ${JSON.stringify(slug)},
+    title: ${JSON.stringify(article.title)},
+    description: ${JSON.stringify(article.description)},
+    pubDate: ${JSON.stringify(now)},
+    author: '9to5Internet Staff',
+    category: ${JSON.stringify(CATEGORY)},
+    heroImage: ${JSON.stringify(`https://placehold.co/960x540/0f172a/38bdf8?text=${encodeURIComponent(CATEGORY + '+News')}`)},
+    paragraphs: ${JSON.stringify(article.paragraphs, null, 6)},
+    bullets: ${JSON.stringify(article.bullets, null, 6)},
+    take: ${JSON.stringify(article.take)},
+  },
+`;
+
+  const postsFile = path.join('src', 'data', 'posts.ts');
+  const current = fs.readFileSync(postsFile, 'utf8');
+  const updated = current.replace('export const posts: Post[] = [
+', `export const posts: Post[] = [
+${newEntry}`);
+  fs.writeFileSync(postsFile, updated, 'utf8');
+  console.log(`Added post "${article.title}" to ${postsFile}`);
+})();
