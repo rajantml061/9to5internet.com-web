@@ -1,0 +1,49 @@
+name: AI News Research & Auto-Publish
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs every 6 hours
+  workflow_dispatch:
+    inputs:
+      feed_url:
+        description: 'RSS/Atom feed URL to research'
+        required: false
+        default: 'https://www.theverge.com/rss/index.xml'
+      category:
+        description: 'Category (AI, Apps, Web, Deals)'
+        required: false
+        default: 'AI'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run AI News Researcher & Post Appender
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FEED_URL: ${{ github.event.inputs.feed_url || 'https://www.theverge.com/rss/index.xml' }}
+          CATEGORY: ${{ github.event.inputs.category || 'AI' }}
+        run: node automation/ai-publisher.mjs "$FEED_URL" "$CATEGORY"
+
+      - name: Commit and push if new post added
+        run: |
+          git config user.name "9to5Internet Bot"
+          git config user.email "bot@9to5internet.com"
+          git add src/data/posts.ts
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(news): publish researched article"
+            git push
+          else
+            echo "No new article added."
+          fi
