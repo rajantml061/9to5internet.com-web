@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getLatestPosts } from '../lib/wordpress';
+
+const posts = await getLatestPosts(20);
+---
+
+<BaseLayout
+  title="Tech News, AI, Apps & Internet Culture"
+  description="Breaking news, reviews, and guides across AI, cloud apps, and the modern internet."
+>
+  <section class="feed-grid">
+    <div>
+      {posts.length === 0 ? (
+        <div style="padding: 3rem 1.5rem; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border-color); margin-top: 1rem;">
+          <h2 style="margin-bottom: 0.5rem;">9to5Internet Frontend Ready</h2>
+          <p style="color: var(--text-secondary);">
+            Connect your Headless WordPress backend by setting <code>PUBLIC_WP_API_URL</code> to your WordPress REST API endpoint (e.g. <code>https://cms.9to5internet.com/wp-json/wp/v2</code>).
+          </p>
+        </div>
+      ) : (
+        posts.map((post) => <ArticleCard post={post} />)
+      )}
+    </div>
+
+    <aside style="padding-top: 1.5rem;">
+      <div style="position: sticky; top: 5rem;">
+        <AdSlot slotId="sidebar-sticky-ad" minHeight="280px" />
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
