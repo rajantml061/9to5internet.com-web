@@ -13,6 +13,7 @@ const feedPosts = sortedPosts.slice(1);
 <BaseLayout
   title="Tech News, AI, Apps & Internet Culture"
   description="Breaking news, reviews, and guides across AI, cloud apps, and the modern internet."
+  image={leadPost?.heroImage || ''}
 >
   {leadPost && <BreakingBar slot="below-header" latestPost={leadPost} />}
 
@@ -24,21 +25,30 @@ const feedPosts = sortedPosts.slice(1);
             <img src={leadPost.heroImage} alt={leadPost.heroAlt || leadPost.title} />
           </a>
           <div class="lead-card-body">
-            <a href={`/category/${leadPost.category.toLowerCase()}`} class="category-badge">{leadPost.category}</a>
+            <a href={`/category/${leadPost.category.toLowerCase()}`} class="category-badge" data-cat={leadPost.category.toLowerCase()}>
+              {leadPost.category}
+            </a>
             <h1 class="lead-title">
               <a href={`/${leadPost.slug}`}>{leadPost.title}</a>
             </h1>
             <div class="feed-meta">
-              By <strong>{leadPost.author}</strong> • {new Date(leadPost.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              By <strong>{leadPost.author}</strong> • {new Date(leadPost.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}{leadPost.readTime ? ` • ${leadPost.readTime}` : ''}
             </div>
-            <p style="color: var(--text-secondary);">{leadPost.description}</p>
+            <p style="color: var(--text-secondary); font-size: 1rem;">{leadPost.description}</p>
           </div>
         </article>
       )}
 
-      {feedPosts.map((post) => (
-        <ArticleCard post={post} />
-      ))}
+      <div class="section-label">
+        <span>Latest Stories</span>
+        <span>{feedPosts.length} more</span>
+      </div>
+
+      <div class="feed-list">
+        {feedPosts.map((post) => (
+          <ArticleCard post={post} />
+        ))}
+      </div>
     </div>
 
     <Sidebar posts={sortedPosts} />

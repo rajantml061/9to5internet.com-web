@@ -12,10 +12,10 @@ const { title, subtitle, price, url, retailer = 'Amazon' } = Astro.props;
 
 <div class="affiliate-box">
   <div>
-    <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent);">Featured Deal</div>
+    <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);">Featured Deal</div>
     <div style="font-size: 1.15rem; font-weight: 800; margin: 0.2rem 0;">{title}</div>
     {subtitle && <div style="font-size: 0.9rem; color: var(--text-secondary);">{subtitle}</div>}
-    {price && <div style="font-weight: 700; margin-top: 0.3rem;">{price}</div>}
+    {price && <div style="font-weight: 700; margin-top: 0.35rem; color: var(--text-primary);">{price}</div>}
   </div>
   <a href={url} target="_blank" rel="nofollow sponsored noopener" class="affiliate-btn">
     Check Price on {retailer} →

@@ -9,8 +9,11 @@ const { latestPost } = Astro.props;
 ---
 
 <div class="breaking-bar">
-  <div class="container" style="display: flex; align-items: center; gap: 0.5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-    <span class="breaking-pill">Latest</span>
+  <div class="container" style="display: flex; align-items: center; gap: 0.65rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+    <span class="breaking-pill">
+      <span class="breaking-dot"></span>
+      Latest
+    </span>
     <a href={`/${latestPost.slug}`} style="color: var(--text-primary); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis;">
       {latestPost.title}
     </a>

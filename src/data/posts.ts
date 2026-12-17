@@ -16,6 +16,7 @@ export interface Post {
   category: 'AI' | 'Apps' | 'Web' | 'Deals';
   heroImage: string;
   heroAlt?: string;
+  readTime?: string;
   sourceUrl?: string;
   featuredDeal?: FeaturedDeal;
   paragraphs: string[];
@@ -32,7 +33,10 @@ export const posts: Post[] = [
     pubDate: '2026-12-17T10:00:00Z',
     author: 'Rajan Timilsina',
     category: 'AI',
-    heroImage: 'https://placehold.co/960x540/0f172a/38bdf8?text=Chrome+AI+Tab+Organizer',
+    readTime: '3 min read',
+    heroImage:
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b132b"/><stop offset="55%" stop-color="#1c2541"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="960" height="540" fill="url(#g1)"/><circle cx="770" cy="120" r="170" fill="#38bdf8" fill-opacity="0.14"/><circle cx="160" cy="440" r="140" fill="#818cf8" fill-opacity="0.14"/><rect x="64" y="64" width="140" height="34" rx="6" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/><text x="134" y="87" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" text-anchor="middle" letter-spacing="1.5">AI • CHROME</text><text x="64" y="235" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="44" font-weight="900">On-Device AI Tab Grouping</text><text x="64" y="292" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="44" font-weight="900">&amp; Smarter Memory Saver</text><text x="64" y="352" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="22">Local topic clustering, per-site tab freezing, and faster cold starts</text><rect x="64" y="428" width="230" height="44" rx="22" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-opacity="0.4"/><text x="179" y="456" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" text-anchor="middle">9to5Internet Exclusive</text></svg>'),
     heroAlt: 'Chrome AI tab grouping interface preview',
     paragraphs: [
       'Google is pushing a major browser update aimed at users who regularly keep dozens of tabs open across multiple research windows. Rather than sending browsing history to the cloud, the new Smart Tab Organizer runs lightweight clustering directly on your machine.',
@@ -53,7 +57,10 @@ export const posts: Post[] = [
     pubDate: '2026-12-16T14:30:00Z',
     author: '9to5Internet Staff',
     category: 'Web',
-    heroImage: 'https://placehold.co/960x540/111827/38bdf8?text=Edge+Web+Architecture',
+    readTime: '4 min read',
+    heroImage:
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="60%" stop-color="#111827"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="960" height="540" fill="url(#g2)"/><polygon points="620,70 910,70 830,470 540,470" fill="#38bdf8" fill-opacity="0.08"/><rect x="64" y="64" width="130" height="34" rx="6" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/><text x="129" y="87" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" text-anchor="middle" letter-spacing="1.5">WEB • EDGE</text><text x="64" y="235" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">From VPS Servers to</text><text x="64" y="292" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">Global Edge Runtimes</text><text x="64" y="352" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="22">Zero idle compute, instant Git rollouts, and low-latency caching</text><rect x="64" y="428" width="220" height="44" rx="22" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-opacity="0.4"/><text x="174" y="456" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" text-anchor="middle">Architecture Deep Dive</text></svg>'),
     heroAlt: 'Modern edge web hosting diagram',
     paragraphs: [
       'For years, launching a content site or web application meant renting a virtual private server, configuring Nginx, managing SSL renewals, and paying a baseline monthly fee before a single visitor arrived.',
@@ -74,7 +81,10 @@ export const posts: Post[] = [
     pubDate: '2026-12-15T16:15:00Z',
     author: '9to5Internet Deals',
     category: 'Deals',
-    heroImage: 'https://placehold.co/960x540/1e293b/38bdf8?text=100W+GaN+Charger+Deals',
+    readTime: '3 min read',
+    heroImage:
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171923"/><stop offset="60%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="960" height="540" fill="url(#g3)"/><circle cx="780" cy="420" r="190" fill="#38bdf8" fill-opacity="0.12"/><rect x="64" y="64" width="140" height="34" rx="6" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/><text x="134" y="87" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" text-anchor="middle" letter-spacing="1.5">DEALS • HARDWARE</text><text x="64" y="235" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">100W GaN USB-C Chargers</text><text x="64" y="292" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">Hit Multi-Port Bargain Lows</text><text x="64" y="352" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="22">Power laptops, phones, and accessories from one compact brick</text><rect x="64" y="428" width="215" height="44" rx="22" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-opacity="0.4"/><text x="171" y="456" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" text-anchor="middle">Verified Deal Pick</text></svg>'),
     heroAlt: 'Compact 100W GaN USB-C wall charger',
     featuredDeal: {
       title: 'Anker Prime 100W 3-Port GaN Wall Charger',
@@ -102,7 +112,10 @@ export const posts: Post[] = [
     pubDate: '2026-12-14T11:45:00Z',
     author: '9to5Internet Staff',
     category: 'Apps',
-    heroImage: 'https://placehold.co/960x540/090d16/38bdf8?text=Local-First+Apps',
+    readTime: '4 min read',
+    heroImage:
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="60%" stop-color="#172554"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="960" height="540" fill="url(#g4)"/><circle cx="760" cy="150" r="150" fill="#38bdf8" fill-opacity="0.14"/><rect x="64" y="64" width="135" height="34" rx="6" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/><text x="131" y="87" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" text-anchor="middle" letter-spacing="1.5">APPS • SYNC</text><text x="64" y="235" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">Local-First Sync Brings</text><text x="64" y="292" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="43" font-weight="900">Instant Offline Speed</text><text x="64" y="352" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="22">Encrypted local storage with background diff syncing across devices</text><rect x="64" y="428" width="210" height="44" rx="22" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-opacity="0.4"/><text x="169" y="456" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" text-anchor="middle">App Ecosystem Report</text></svg>'),
     heroAlt: 'Local-first desktop workspace app',
     paragraphs: [
       'Cloud workspace apps revolutionized team collaboration, but their reliance on constant server round-trips often left users staring at loading spinners on flights or spotty connections.',

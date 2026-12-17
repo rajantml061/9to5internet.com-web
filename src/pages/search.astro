@@ -15,17 +15,19 @@ const allPosts = getSortedPosts();
 >
   <section class="feed-grid">
     <div>
-      <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+      <div style="padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
         <span class="category-badge">Search</span>
-        <h1 style="font-size: 1.85rem; font-weight: 900; margin-top: 0.4rem;">
-          {q ? `Results for "${q}" (${results.length})` : 'All Articles'}
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-top: 0.45rem;">
+          {q ? `Results for "${q}" (${results.length})` : 'All Stories'}
         </h1>
       </div>
 
       {results.length === 0 ? (
         <p style="padding: 2rem 0; color: var(--text-secondary);">No matching stories found. Try searching for "Chrome", "AI", "Charger", or "Edge".</p>
       ) : (
-        results.map((post) => <ArticleCard post={post} />)
+        <div class="feed-list">
+          {results.map((post) => <ArticleCard post={post} />)}
+        </div>
       )}
     </div>
 

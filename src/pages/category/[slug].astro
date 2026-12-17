@@ -27,8 +27,8 @@ const categoryName = categoryLabels[slug || ''] || (slug || '').toUpperCase();
   description={`Latest ${categoryName} news, updates, and guides on 9to5Internet.`}
 >
   <div style="padding: 1.5rem 0 0.75rem; border-bottom: 1px solid var(--border-color);">
-    <span class="category-badge">Category</span>
-    <h1 style="font-size: 2rem; font-weight: 900; margin-top: 0.35rem;">{categoryName}</h1>
+    <span class="category-badge" data-cat={(slug || '').toLowerCase()}>Category</span>
+    <h1 style="font-size: 2rem; font-weight: 800; margin-top: 0.4rem;">{categoryName}</h1>
   </div>
 
   <section class="feed-grid">
@@ -36,7 +36,9 @@ const categoryName = categoryLabels[slug || ''] || (slug || '').toUpperCase();
       {posts.length === 0 ? (
         <p style="padding: 2rem 0; color: var(--text-secondary);">No articles published in this category yet.</p>
       ) : (
-        posts.map((post) => <ArticleCard post={post} />)
+        <div class="feed-list">
+          {posts.map((post) => <ArticleCard post={post} />)}
+        </div>
       )}
     </div>
 

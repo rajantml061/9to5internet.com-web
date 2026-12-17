@@ -43,14 +43,16 @@ const newsSchema = {
   image={post.heroImage}
   articleSchema={newsSchema}
 >
-  <article style="max-width: 780px; margin: 2rem auto;">
-    <a href={`/category/${post.category.toLowerCase()}`} class="category-badge">{post.category}</a>
-    <h1 style="font-size: 2.25rem; font-weight: 900; line-height: 1.2; margin: 0.5rem 0 1rem;">{post.title}</h1>
+  <article class="article-shell">
+    <a href={`/category/${post.category.toLowerCase()}`} class="category-badge" data-cat={post.category.toLowerCase()}>
+      {post.category}
+    </a>
+    <h1 style="font-size: 2.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; margin: 0.65rem 0 0.85rem;">{post.title}</h1>
     <div class="feed-meta" style="margin-bottom: 1.5rem;">
-      By <strong>{post.author}</strong> • Published {pubDateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+      By <strong>{post.author}</strong> • Published {pubDateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{post.readTime ? ` • ${post.readTime}` : ''}
     </div>
 
-    <img src={post.heroImage} alt={post.heroAlt || post.title} style="width: 100%; border-radius: 10px; margin-bottom: 2rem;" />
+    <img src={post.heroImage} alt={post.heroAlt || post.title} style="width: 100%; border-radius: 12px; margin-bottom: 1.75rem; display: block;" />
 
     {post.featuredDeal && (
       <AffiliateBox
@@ -62,7 +64,7 @@ const newsSchema = {
       />
     )}
 
-    <div class="article-body" style="font-size: 1.1rem; line-height: 1.75;">
+    <div class="article-body" style="font-size: 1.06rem;">
       {post.paragraphs.map((p, idx) => (
         <>
           <p>{p}</p>
@@ -96,11 +98,11 @@ const newsSchema = {
     <AdSlot slotId="post-bottom-ad" minHeight="120px" />
 
     {relatedPosts.length > 0 && (
-      <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
-        <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem;">More in {post.category}</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+      <section style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+        <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;">More in {post.category}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
           {relatedPosts.map((rel) => (
-            <a href={`/${rel.slug}`} style="display: block; padding: 1rem; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-primary); font-weight: 700;">
+            <a href={`/${rel.slug}`} style="display: block; padding: 1rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-primary); font-weight: 700;">
               {rel.title}
             </a>
           ))}
