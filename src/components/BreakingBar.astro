@@ -1,0 +1,18 @@
+---
+import type { Post } from '../data/posts';
+
+interface Props {
+  latestPost: Post;
+}
+
+const { latestPost } = Astro.props;
+---
+
+<div class="breaking-bar">
+  <div class="container" style="display: flex; align-items: center; gap: 0.5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+    <span class="breaking-pill">Latest</span>
+    <a href={`/${latestPost.slug}`} style="color: var(--text-primary); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis;">
+      {latestPost.title}
+    </a>
+  </div>
+</div>

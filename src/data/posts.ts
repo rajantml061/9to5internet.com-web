@@ -16,6 +16,7 @@ export interface Post {
   category: 'AI' | 'Apps' | 'Web' | 'Deals';
   heroImage: string;
   heroAlt?: string;
+  sourceUrl?: string;
   featuredDeal?: FeaturedDeal;
   paragraphs: string[];
   bullets: string[];
@@ -126,4 +127,17 @@ export function getPostBySlug(slug: string): Post | undefined {
 
 export function getPostsByCategory(categorySlug: string): Post[] {
   return getSortedPosts().filter((p) => p.category.toLowerCase() === categorySlug.toLowerCase());
+}
+
+export function searchPosts(query: string): Post[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return getSortedPosts();
+  return getSortedPosts().filter(
+    (p) =>
+      p.title.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      p.paragraphs.some((para) => para.toLowerCase().includes(q)) ||
+      p.bullets.some((b) => b.toLowerCase().includes(q))
+  );
 }

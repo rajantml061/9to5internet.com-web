@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import AdSlot from '../../components/AdSlot.astro';
-import { getPostsByCategory } from '../../data/posts';
+import Sidebar from '../../components/Sidebar.astro';
+import { getPostsByCategory, getSortedPosts } from '../../data/posts';
 
 export function getStaticPaths() {
   const categories = ['ai', 'apps', 'web', 'deals'];
@@ -11,6 +11,7 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const posts = getPostsByCategory(slug || '');
+const allPosts = getSortedPosts();
 
 const categoryLabels: Record<string, string> = {
   ai: 'AI',
@@ -25,9 +26,9 @@ const categoryName = categoryLabels[slug || ''] || (slug || '').toUpperCase();
   title={`${categoryName} News & Guides`}
   description={`Latest ${categoryName} news, updates, and guides on 9to5Internet.`}
 >
-  <div style="padding: 1.5rem 0 0.5rem; border-bottom: 1px solid var(--border-color);">
+  <div style="padding: 1.5rem 0 0.75rem; border-bottom: 1px solid var(--border-color);">
     <span class="category-badge">Category</span>
-    <h1 style="font-size: 2rem; font-weight: 900;">{categoryName}</h1>
+    <h1 style="font-size: 2rem; font-weight: 900; margin-top: 0.35rem;">{categoryName}</h1>
   </div>
 
   <section class="feed-grid">
@@ -39,10 +40,6 @@ const categoryName = categoryLabels[slug || ''] || (slug || '').toUpperCase();
       )}
     </div>
 
-    <aside style="padding-top: 1.5rem;">
-      <div style="position: sticky; top: 5rem;">
-        <AdSlot slotId="category-sidebar-ad" minHeight="280px" />
-      </div>
-    </aside>
+    <Sidebar posts={allPosts} />
   </section>
 </BaseLayout>

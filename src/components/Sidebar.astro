@@ -1,0 +1,37 @@
+---
+import AdSlot from './AdSlot.astro';
+import type { Post } from '../data/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const topPosts = posts.slice(0, 5);
+---
+
+<aside style="padding-top: 0.25rem;">
+  <div style="position: sticky; top: 4.75rem;">
+    <div class="sidebar-card">
+      <div class="sidebar-heading">Trending on 9to5Internet</div>
+      <ol class="trending-list">
+        {topPosts.map((p) => (
+          <li><a href={`/${p.slug}`}>{p.title}</a></li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-heading">Weekly Tech Digest</div>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Get top AI releases, app updates, and verified hardware deals in your inbox.
+      </p>
+      <form onsubmit="event.preventDefault(); alert('Subscribed to 9to5Internet Digest!');" style="display: flex; gap: 0.4rem;">
+        <input type="email" required placeholder="you@example.com" class="search-input" style="flex: 1; width: auto;" />
+        <button type="submit" class="search-btn">Join</button>
+      </form>
+    </div>
+
+    <AdSlot slotId="sidebar-sticky-ad" minHeight="260px" />
+  </div>
+</aside>

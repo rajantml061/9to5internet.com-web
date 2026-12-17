@@ -1,27 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BreakingBar from '../components/BreakingBar.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import AdSlot from '../components/AdSlot.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { getSortedPosts } from '../data/posts';
 
-const posts = getSortedPosts();
+const sortedPosts = getSortedPosts();
+const leadPost = sortedPosts[0];
+const feedPosts = sortedPosts.slice(1);
 ---
 
 <BaseLayout
   title="Tech News, AI, Apps & Internet Culture"
   description="Breaking news, reviews, and guides across AI, cloud apps, and the modern internet."
 >
+  {leadPost && <BreakingBar slot="below-header" latestPost={leadPost} />}
+
   <section class="feed-grid">
     <div>
-      {posts.map((post) => (
+      {leadPost && (
+        <article class="lead-card">
+          <a href={`/${leadPost.slug}`}>
+            <img src={leadPost.heroImage} alt={leadPost.heroAlt || leadPost.title} />
+          </a>
+          <div class="lead-card-body">
+            <a href={`/category/${leadPost.category.toLowerCase()}`} class="category-badge">{leadPost.category}</a>
+            <h1 class="lead-title">
+              <a href={`/${leadPost.slug}`}>{leadPost.title}</a>
+            </h1>
+            <div class="feed-meta">
+              By <strong>{leadPost.author}</strong> • {new Date(leadPost.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </div>
+            <p style="color: var(--text-secondary);">{leadPost.description}</p>
+          </div>
+        </article>
+      )}
+
+      {feedPosts.map((post) => (
         <ArticleCard post={post} />
       ))}
     </div>
 
-    <aside style="padding-top: 1.5rem;">
-      <div style="position: sticky; top: 5rem;">
-        <AdSlot slotId="sidebar-sticky-ad" minHeight="280px" />
-      </div>
-    </aside>
+    <Sidebar posts={sortedPosts} />
   </section>
 </BaseLayout>

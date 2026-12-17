@@ -18,6 +18,9 @@ interface Props {
 const { post } = Astro.props;
 const pubDateObj = new Date(post.pubDate);
 const updatedDateObj = new Date(post.updatedDate || post.pubDate);
+const relatedPosts = getSortedPosts()
+  .filter((p) => p.slug !== post.slug && p.category === post.category)
+  .slice(0, 2);
 
 const newsSchema = {
   '@context': 'https://schema.org',
@@ -82,8 +85,27 @@ const newsSchema = {
 
       <h2>9to5Internet's Take</h2>
       <p>{post.take}</p>
+
+      {post.sourceUrl && (
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          Source reference: <a href={post.sourceUrl} target="_blank" rel="nofollow noopener">{post.sourceUrl}</a>
+        </p>
+      )}
     </div>
 
     <AdSlot slotId="post-bottom-ad" minHeight="120px" />
+
+    {relatedPosts.length > 0 && (
+      <section style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+        <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem;">More in {post.category}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          {relatedPosts.map((rel) => (
+            <a href={`/${rel.slug}`} style="display: block; padding: 1rem; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-primary); font-weight: 700;">
+              {rel.title}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>

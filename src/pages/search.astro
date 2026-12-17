@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getSortedPosts, searchPosts } from '../data/posts';
+
+const q = Astro.url.searchParams.get('q') || '';
+const results = searchPosts(q);
+const allPosts = getSortedPosts();
+---
+
+<BaseLayout
+  title={q ? `Search: ${q}` : 'Search Articles'}
+  description="Search 9to5Internet for AI updates, apps, web guides, and tech deals."
+>
+  <section class="feed-grid">
+    <div>
+      <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+        <span class="category-badge">Search</span>
+        <h1 style="font-size: 1.85rem; font-weight: 900; margin-top: 0.4rem;">
+          {q ? `Results for "${q}" (${results.length})` : 'All Articles'}
+        </h1>
+      </div>
+
+      {results.length === 0 ? (
+        <p style="padding: 2rem 0; color: var(--text-secondary);">No matching stories found. Try searching for "Chrome", "AI", "Charger", or "Edge".</p>
+      ) : (
+        results.map((post) => <ArticleCard post={post} />)
+      )}
+    </div>
+
+    <Sidebar posts={allPosts} />
+  </section>
+</BaseLayout>

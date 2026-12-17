@@ -1,15 +1,14 @@
 /**
  * Automated AI News Research & Post Appender for 9to5Internet (src/data/posts.ts)
- * Usage:
- *   OPENAI_API_KEY=sk-... node automation/ai-publisher.mjs "https://www.theverge.com/rss/index.xml" "AI"
+ * Deduplicates by slug/title and appends newly researched articles.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-const FEED_URL = process.argv[2] || 'https://www.theverge.com/rss/index.xml';
-const CATEGORY = process.argv[3] || 'AI';
+const FEED_URL = process.env.FEED_URL || process.argv[2] || 'https://www.theverge.com/rss/index.xml';
+const CATEGORY = process.env.CATEGORY || process.argv[3] || 'AI';
 
 if (!OPENAI_API_KEY) {
   console.error('Missing required env var: OPENAI_API_KEY');
@@ -71,28 +70,38 @@ Return strictly valid JSON with keys:
 }
 
 (async () => {
+  const postsFile = path.join('src', 'data', 'posts.ts');
+  const current = fs.readFileSync(postsFile, 'utf8');
+
   const item = await fetchLatestFeedItem(FEED_URL);
   console.log(`Researching: ${item.title}`);
   const article = await generateArticleData(item);
   const slug = slugify(article.title);
+
+  if (current.includes(`slug: '${slug}'`) || current.includes(`slug: "${slug}"`)) {
+    console.log(`Post with slug "${slug}" already exists. Skipping.`);
+    return;
+  }
+
   const now = new Date().toISOString();
+  const validCategories = ['AI', 'Apps', 'Web', 'Deals'];
+  const safeCategory = validCategories.includes(CATEGORY) ? CATEGORY : 'AI';
 
   const newEntry = `  {
     slug: ${JSON.stringify(slug)},
     title: ${JSON.stringify(article.title)},
     description: ${JSON.stringify(article.description)},
     pubDate: ${JSON.stringify(now)},
-    author: '9to5Internet Staff',
-    category: ${JSON.stringify(CATEGORY)},
-    heroImage: ${JSON.stringify(`https://placehold.co/960x540/0f172a/38bdf8?text=${encodeURIComponent(CATEGORY + '+News')}`)},
+    author: '9to5Internet AI Desk',
+    category: ${JSON.stringify(safeCategory)},
+    heroImage: ${JSON.stringify(`https://placehold.co/960x540/0f172a/38bdf8?text=${encodeURIComponent(safeCategory + '+News')}`)},
+    sourceUrl: ${JSON.stringify(item.link || '')},
     paragraphs: ${JSON.stringify(article.paragraphs, null, 6)},
     bullets: ${JSON.stringify(article.bullets, null, 6)},
     take: ${JSON.stringify(article.take)},
   },
 `;
 
-  const postsFile = path.join('src', 'data', 'posts.ts');
-  const current = fs.readFileSync(postsFile, 'utf8');
   const updated = current.replace('export const posts: Post[] = [
 ', `export const posts: Post[] = [
 ${newEntry}`);

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getSortedPosts } from '../data/posts';
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://9to5internet.com').replace(/\/$/, '');
   const posts = getSortedPosts();
 
